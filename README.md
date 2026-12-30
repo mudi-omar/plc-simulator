@@ -1,6 +1,6 @@
 # PLC-simulator
 
-Simulering av PLC-logik för motorstyrning i Python: start/stopp med självhållning, nödstopp, överlastlarm och givare som stoppar processen.
+Simulering av PLC-logik för motorstyrning i Python: start/stopp med självhållning, nödstopp, överlastlarm, givare som stoppar processen samt räkning av drifttid (scan-cykler) och antal starter.
 
 ## Kör
 ```bash
