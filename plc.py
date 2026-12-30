@@ -9,15 +9,22 @@ class MotorStyrning:
     def __init__(self):
         self.motor = False
         self.larm = False
+        self.drifttid_cykler = 0  # antal scan-cykler motorn har gått
+        self.antal_starter = 0    # antal gånger motorn startat (AV -> PÅ)
 
     def cykel(self, start=False, stopp=False, nodstopp=False, overlast=False, givare_full=False):
         """En PLC-scan-cykel. Returnerar (motor, larm)."""
         self.larm = nodstopp or overlast
+        var_pa = self.motor
         if self.larm or stopp or givare_full:
             self.motor = False
         elif start:
             self.motor = True
         # annars självhållning: motor behåller sitt läge
+        if self.motor:
+            self.drifttid_cykler += 1
+            if not var_pa:
+                self.antal_starter += 1
         return self.motor, self.larm
 
 if __name__ == "__main__":
