@@ -2,6 +2,9 @@
 
 Simulering av PLC-logik för motorstyrning i Python: start/stopp med självhållning, nödstopp, överlastlarm, givare som stoppar processen samt räkning av drifttid (scan-cykler) och antal starter.
 
+## Resultat
+5 enhetstester täcker självhållning, nödstopp, överlastlarm, givare samt drifttid och antal starter – alla godkända.
+
 ## Kör
 ```bash
 python plc.py
